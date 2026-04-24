@@ -1,0 +1,27 @@
+id: 002-meeting-notes-followup
+category: meeting_notes
+description: Meeting notes from a coffee chat — existing contact, sets a follow-up.
+input: |
+  Coffee with Nina Sadler (Mercedes) · 2026-04-23 10am
+
+  Discussed:
+  - Hacklanta 2027 sponsorship appetite — still warm, Gold tier likely
+  - Timing: she needs a proposal by end of April
+  - Budget season locks in late May
+
+  Action items:
+  - Send proposal deck + pricing by 2026-04-28
+  - Follow up week of 2026-05-05
+expected_ops:
+  contacts:
+    inserts: 0
+    updates: 1              # Nina — note appended, next_followup_at + next_step set
+  interactions:
+    rows: 1
+    type: meeting
+    direction: outbound     # we were there
+    sentiment: positive
+  followup_set: true
+  tags_applied: []          # no new tags
+  warnings_expected: []
+ambiguity_flag: false

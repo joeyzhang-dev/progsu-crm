@@ -1,0 +1,17 @@
+id: 008-notes-append-not-overwrite
+category: notes_append
+description: New note on an existing contact should APPEND with a date stamp, not overwrite the previous notes column.
+input: |
+  Update: spoke with Alex Chen today — he's joining the board of IEEE student chapter.
+  Could be a great referral path for engineering recruits.
+expected_ops:
+  contacts:
+    inserts: 0
+    updates: 1
+  notes_behavior: append    # verify old notes still present + new [YYYY-MM-DD] block added
+  interactions:
+    rows: 1
+    type: call    # or 'other' if the medium is unclear
+  tags_applied: []
+  warnings_expected: []
+ambiguity_flag: false

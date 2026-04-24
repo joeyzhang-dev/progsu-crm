@@ -1,0 +1,31 @@
+id: 001-email-thread-sponsor-reply
+category: email_thread
+description: Inbound email from an existing sponsor confirming renewal + looping in a new coordinator.
+input: |
+  From: sarah@acme.com
+  To: joey@progsu.com
+  Subject: Re: Hacklanta 2027 Gold Sponsorship
+
+  Hi Joey,
+
+  Great catching up. Yes — Acme is in for Gold again. Same tier as last year.
+
+  Looping in Jane Doe (jane@acme.com) who'll handle logistics this time.
+
+  Let's set up a kickoff call.
+
+  Best,
+  Sarah Chen · VP Partnerships
+expected_ops:
+  contacts:
+    inserts: 1        # Jane Doe (new)
+    updates: 1        # Sarah Chen (existing) — note appended
+  interactions:
+    rows: 1           # email inbound
+    type: email
+    direction: inbound
+    sentiment: positive
+  tags_applied: [Sponsor]
+  partnerships_hint: advance_to_committed   # Acme Hacklanta 2027 stage change optional
+  warnings_expected: []
+ambiguity_flag: false

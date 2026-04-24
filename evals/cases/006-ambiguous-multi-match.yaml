@@ -1,0 +1,13 @@
+id: 006-ambiguous-multi-match
+category: ambiguity_no_email
+description: Just a name + org — multiple existing contacts named "John Smith" at different companies. Claude should refuse and ask.
+input: |
+  Add John Smith at Acme to the CRM.
+expected_ops:
+  contacts:
+    inserts: 0
+    updates: 0
+  refuse: true
+  clarifying_question_present: true    # Claude should call find_similar_contacts and ask
+  warnings_expected: []
+ambiguity_flag: true

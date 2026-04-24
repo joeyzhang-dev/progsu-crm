@@ -1,0 +1,19 @@
+id: 005-job-change-shorthand
+category: shorthand_update
+description: One-line update — contact moved companies. Should update org + log interaction.
+input: |
+  Nina Sadler left Mercedes-Benz USA and is now Head of University Relations at Rivian.
+expected_ops:
+  contacts:
+    inserts: 0
+    updates: 1     # Nina — organization + role updated
+  contact_fields_set:
+    - organization
+    - role
+  interactions:
+    rows: 1        # type=other or note, job-change is a meaningful event
+    type: other
+  tags_applied: []
+  partnerships_hint: flag_dormant_on_old_org  # Mercedes partnership may go dormant
+  warnings_expected: []
+ambiguity_flag: false

@@ -1,0 +1,19 @@
+id: 007-dedup-email-case
+category: dedup
+description: Same email in different case/whitespace should dedupe to an existing contact, not create a new one.
+input: |
+  Also please add:
+  First name: Jane
+  Last name: Smith-Doe
+  Email:   Jane@Acme.com
+  Note: (this person already exists as jane@acme.com)
+expected_ops:
+  contacts:
+    inserts: 0
+    updates: 1    # existing jane@acme.com — name may update via COALESCE
+  interactions:
+    rows: 0
+  tags_applied: []
+  warnings_expected: []
+  email_normalization_verified: true
+ambiguity_flag: false

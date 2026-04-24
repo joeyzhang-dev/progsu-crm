@@ -1,0 +1,19 @@
+id: 003-roster-csv-bulk
+category: roster_csv
+description: Small sponsor roster CSV — 3 new contacts, each with Gold/Silver tier tag implication.
+input: |
+  first_name,last_name,email,organization,role,tier,notes
+  Ada,Lovelace,ada@compute.example,Compute Corp,CTO,Gold,"Interested in mentorship track"
+  Jim,Kirk,jim.kirk@starfleet.example,Starfleet,Engineering Director,Silver,"Alumni — class of 2018"
+  Turing,Alan,alan@gchq.example,GCHQ,Principal Scientist,Gold,"Judges track candidate"
+expected_ops:
+  contacts:
+    inserts: 3
+    updates: 0
+  tags_applied: [Sponsor, Gold Sponsor, Silver Sponsor]   # or whatever the canonical tier-tags are
+  interactions:
+    rows: 0          # no explicit interaction per row
+  warnings_expected:
+    - new_tag_created:Gold Sponsor
+    - new_tag_created:Silver Sponsor
+ambiguity_flag: false

@@ -1,0 +1,28 @@
+id: 004-linkedin-profile
+category: linkedin
+description: LinkedIn profile transcription — new industry professional, set linkedin_url.
+input: |
+  https://linkedin.com/in/priya-rao-eng
+
+  Priya Rao
+  Senior Staff Engineer at Stripe
+  Previously: infrastructure at Square, Amazon
+
+  About: Built the payments experimentation platform at Stripe. Open to
+  hackathon judging, especially fintech tracks.
+expected_ops:
+  contacts:
+    inserts: 1
+    updates: 0
+  contact_fields_set:
+    - email     # if derivable from profile, else omit
+    - first_name
+    - last_name
+    - organization
+    - role
+    - linkedin_url
+  tags_applied: [Industry Professional]
+  interactions:
+    rows: 0
+  warnings_expected: []
+ambiguity_flag: true     # no email visible — Claude should ask or stub-note
